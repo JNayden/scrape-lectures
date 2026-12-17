@@ -6,6 +6,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from mangurov.api import Post
+from mangurov.html_builder import format_words
 
 
 def _post_to_manifest_entry(post: Post) -> dict:
@@ -76,6 +77,8 @@ def build_index_html(posts: list[Post]) -> str:
     <p>Публикуване на книги и лекции на Димитър Мангуров</p>
     <nav>
       <a href="structure.html">Structure Report</a>
+      <a href="golgota.html">Трите Голготи</a>
+      <a href="search.html">Търсене</a>
     </nav>
   </header>
   <main>
@@ -94,9 +97,15 @@ def _category_section(category: str, posts: list[Post]) -> str:
         date = html.escape(post.date[:10] if post.date else "")
         title = html.escape(post.title)
         link = html.escape(post.local_path)
+        wc = post.structure.get("word_count")
+        words = (
+            f' <span class="word-count">{format_words(wc)} думи</span>'
+            if wc is not None
+            else ""
+        )
         items.append(
             f'<li><span class="date">{date}</span>'
-            f'<a href="{link}">{title}</a></li>'
+            f'<a href="{link}">{title}</a>{words}</li>'
         )
 
     cat = html.escape(category)

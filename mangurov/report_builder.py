@@ -27,7 +27,7 @@ def build_structure_html(structure: dict[str, Any]) -> str:
 <body>
   <header class="page-header">
     <h1>Structure Report</h1>
-    <nav><a href="index.html">&larr; Index</a></nav>
+    <nav><a href="index.html">&larr; Index</a> <a href="golgota.html">Голгота</a> <a href="search.html">Търсене</a></nav>
   </header>
   <main>
     {"".join(sections)}

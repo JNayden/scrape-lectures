@@ -43,3 +43,10 @@ output/
 ```
 
 Open `output/index.html` in a browser to browse locally.
+
+Special pages:
+
+- `output/golgota.html` — passages about the 1st, 2nd, and 3rd Golgota
+- `output/search.html` — full-text search across all lectures
+
+See [HANDOFF.md](HANDOFF.md) for project handoff notes.

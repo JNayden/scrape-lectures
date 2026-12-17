@@ -108,6 +108,12 @@ img {
   margin-right: 0.5rem;
 }
 
+.post-list .word-count {
+  color: #666;
+  font-size: 0.85rem;
+  margin-left: 0.35rem;
+}
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -187,7 +193,66 @@ tr:nth-child(even) {
   border-radius: 4px;
 }
 
+.golgota-passage {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.golgota-passage header {
+  margin-bottom: 0.75rem;
+  border: none;
+  padding: 0;
+}
+
+.golgota-passage .meta {
+  color: #666;
+  font-size: 0.85rem;
+}
+
 section h2 {
   margin-top: 2rem;
   font-size: 1.3rem;
+}
+
+.reading-progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  padding: 0.5rem 1rem 0.65rem;
+  background: rgba(26, 26, 46, 0.94);
+  color: #f0f0f0;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.reading-progress__track {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 0.35rem;
+}
+
+.reading-progress__fill {
+  height: 100%;
+  width: 0;
+  background: #a8dadc;
+  border-radius: 2px;
+  transition: width 0.08s linear;
+}
+
+.reading-progress__text {
+  margin: 0;
+  font-size: 0.8rem;
+  text-align: center;
+  font-family: system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+body:has(.reading-progress:not([hidden])) main {
+  padding-bottom: 5rem;
 }

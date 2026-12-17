@@ -56,10 +56,16 @@ SERIES_NUMBER_RE = re.compile(r"^(\d+)\.")
 YOUTUBE_RE = re.compile(r"https?://(?:www\.)?(?:youtube\.com/watch\?v=|youtu\.be/)[^\s\"'<>]+")
 
 
-def _plain_text(html_content: str, limit: int = 2000) -> str:
+def _plain_text(html_content: str, limit: int | None = 2000) -> str:
     soup = BeautifulSoup(html_content, "html.parser")
     text = soup.get_text(" ", strip=True)
+    if limit is None:
+        return text
     return text[:limit]
+
+
+def _word_count(html_content: str) -> int:
+    return len(_plain_text(html_content, limit=None).split())
 
 
 def _opening_text(html_content: str) -> str:
@@ -103,7 +109,7 @@ def extract_post_structure(post: Post) -> dict[str, Any]:
 
     soup = BeautifulSoup(post.content, "html.parser")
     paragraph_count = len(soup.find_all("p"))
-    word_count = len(plain.split())
+    word_count = _word_count(post.content)
 
     return {
         "series_number": series_number,

@@ -26,8 +26,9 @@ class Post:
 
     @property
     def filename(self) -> str:
-        safe_slug = self.slug or f"post-{self.id}"
-        return f"{self.id}-{safe_slug}.html"
+        # Use numeric ID only — WordPress slugs are URL-encoded (%d0%...) which
+        # breaks local file:// links when browsers decode href paths.
+        return f"{self.id}.html"
 
     @property
     def local_path(self) -> str:
